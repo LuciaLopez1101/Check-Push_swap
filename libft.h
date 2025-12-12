@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: llopez2 <llopez2@student.42.fr>            +#+  +:+       +#+        */
+/*   By: elsa <elsa@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 09:20:23 by llopez2           #+#    #+#             */
-/*   Updated: 2025/12/10 09:48:54 by llopez2          ###   ########.fr       */
+/*   Updated: 2025/12/12 21:56:53 by elsa             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,5 +59,6 @@ int		ft_pnbrp16(unsigned long nbr, const char *base, int res);
 int		ft_putstr(char *s, int res);
 int		ft_putchar(char c, int res);
 int		ft_printf(const char *str, ...);
+void	bubble_sort(t_list **list_a, t_list **list_b);
 
 #endif
