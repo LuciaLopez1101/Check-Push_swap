@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: llopez2 <llopez2@student.42.fr>            +#+  +:+       +#+        */
+/*   By: evarache <evarache@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 10:55:05 by llopez2           #+#    #+#             */
-/*   Updated: 2025/12/09 14:29:14 by llopez2          ###   ########.fr       */
+/*   Updated: 2025/12/13 14:10:01 by evarache         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	ft_printlist(t_list *lst)
 	ft_printf("NULL\n");
 }
 
-int	main(int argc, char **argv)
+/* int	main(int argc, char **argv)
 {
 	int		in_len;
 	t_list	*lst_a;
@@ -69,4 +69,27 @@ int	main(int argc, char **argv)
 	ft_lstclear(&lst_a, ft_del);
 	ft_lstclear(&lst_b, ft_del);
 	return (0);
+} */
+
+int main(int argc, char*argv[])
+{
+    t_list *a_list;
+    t_list *b_list;
+
+	a_list = NULL;
+    b_list = NULL;
+	ft_makelst(argc, argv, &a_list);
+    ft_printf("liste de départ\n");
+	ft_printlist(a_list);
+    printf("\n");  
+
+    //printf("is biggest? : %d", is_biggest(a_list));
+    bubble_sort(&a_list, &b_list);
+    ft_printf("liste a :\n");
+    ft_printlist(a_list);
+    ft_printf("\n");  
+    //printf("liste b :\n");
+    //print_list(&b_list);
+
+    return (0);
 }

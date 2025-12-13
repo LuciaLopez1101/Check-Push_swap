@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: llopez2 <llopez2@student.42.fr>            +#+  +:+       +#+         #
+#    By: evarache <evarache@student.42lyon.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/10 12:47:19 by llopez2           #+#    #+#              #
-#    Updated: 2025/12/09 13:35:20 by llopez2          ###   ########.fr        #
+#    Updated: 2025/12/13 13:36:44 by evarache         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,7 +39,8 @@ SRCFILES= ft_atoi.c \
 	push_swap.c \
 	ft_putnbr_base.c \
 	ft_putstr.c \
-	ft_printf.c
+	ft_printf.c \
+	bubble_sort.c
 
 INC= libft.h
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: elsa <elsa@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: evarache <evarache@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 09:20:23 by llopez2           #+#    #+#             */
-/*   Updated: 2025/12/12 21:56:53 by elsa             ###   ########.fr       */
+/*   Updated: 2025/12/13 14:01:19 by evarache         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,5 +60,6 @@ int		ft_putstr(char *s, int res);
 int		ft_putchar(char c, int res);
 int		ft_printf(const char *str, ...);
 void	bubble_sort(t_list **list_a, t_list **list_b);
+void	ft_printlist(t_list *lst);
 
 #endif
