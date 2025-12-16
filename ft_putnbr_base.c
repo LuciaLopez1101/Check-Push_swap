@@ -6,29 +6,29 @@
 /*   By: llopez2 <llopez2@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 15:54:09 by llopez2           #+#    #+#             */
-/*   Updated: 2025/12/09 13:35:35 by llopez2          ###   ########.fr       */
+/*   Updated: 2025/12/16 11:18:26 by llopez2          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static long	ft_negative(long nb, int *res)
+static long	ft_negative(long nb, int *res, int fd)
 {
 	if (nb < 0)
 	{
-		*res += write(1, "-", 1);
+		*res += write(fd, "-", 1);
 		nb = -nb;
 	}
 	return (nb);
 }
 
-int	ft_putnbr10(int nbr, const char *base, int res)
+int	ft_putnbr10(int nbr, const char *base, int res, int fd)
 {
 	int		count;
 	long	a;
 	long	nbr1;
 
-	nbr1 = ft_negative(nbr, &res);
+	nbr1 = ft_negative(nbr, &res, fd);
 	count = 1;
 	a = nbr1;
 	while (a / 10 > 0)
@@ -38,15 +38,15 @@ int	ft_putnbr10(int nbr, const char *base, int res)
 	}
 	while (count > 1)
 	{
-		res += write(1, &base[nbr1 / count], 1);
+		res += write(fd, &base[nbr1 / count], 1);
 		nbr1 = nbr1 % count;
 		count = count / 10;
 	}
-	res += write(1, &base[nbr1 / count], 1);
+	res += write(fd, &base[nbr1 / count], 1);
 	return (res);
 }
 
-int	ft_putnbr16(unsigned int nbr, const char *base, int res)
+int	ft_pn16(unsigned int nbr, const char *base, int res, int fd)
 {
 	unsigned int	count;
 	unsigned int	a;
@@ -60,15 +60,15 @@ int	ft_putnbr16(unsigned int nbr, const char *base, int res)
 	}
 	while (count > 1)
 	{
-		res += write(1, &base[nbr / count], 1);
+		res += write(fd, &base[nbr / count], 1);
 		nbr = nbr % count;
 		count = count / 16;
 	}
-	res += write(1, &base[nbr / count], 1);
+	res += write(fd, &base[nbr / count], 1);
 	return (res);
 }
 
-int	ft_putnbru10(unsigned int nbr, const char *base, int res)
+int	ft_putnbru10(unsigned int nbr, const char *base, int res, int fd)
 {
 	int				count;
 	unsigned long	a;
@@ -82,24 +82,24 @@ int	ft_putnbru10(unsigned int nbr, const char *base, int res)
 	}
 	while (count > 1)
 	{
-		res += write(1, &base[nbr / count], 1);
+		res += write(fd, &base[nbr / count], 1);
 		nbr = nbr % count;
 		count = count / 10;
 	}
-	res += write(1, &base[nbr / count], 1);
+	res += write(fd, &base[nbr / count], 1);
 	return (res);
 }
 
-int	ft_pnbrp16(unsigned long nbr, const char *base, int res)
+int	ft_pp16(unsigned long nbr, const char *base, int res, int fd)
 {
 	unsigned long	count;
 	unsigned long	a;
 
 	if (nbr == 0)
-		res += write(1, "(nil)", 5);
+		res += write(fd, "(nil)", 5);
 	else
 	{
-		res += write(1, "0x", 2);
+		res += write(fd, "0x", 2);
 		count = 1;
 		a = nbr;
 		while (a / 16 > 0)
@@ -109,11 +109,11 @@ int	ft_pnbrp16(unsigned long nbr, const char *base, int res)
 		}
 		while (count > 1)
 		{
-			res += write(1, &base[nbr / count], 1);
+			res += write(fd, &base[nbr / count], 1);
 			nbr = nbr % count;
 			count = count / 16;
 		}
-		res += write(1, &base[nbr / count], 1);
+		res += write(fd, &base[nbr / count], 1);
 	}
 	return (res);
 }

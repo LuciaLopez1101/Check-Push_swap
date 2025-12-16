@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: evarache <evarache@student.42lyon.fr>      +#+  +:+       +#+         #
+#    By: llopez2 <llopez2@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/10 12:47:19 by llopez2           #+#    #+#              #
-#    Updated: 2025/12/13 13:36:44 by evarache         ###   ########.fr        #
+#    Updated: 2025/12/16 11:02:12 by llopez2          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,14 +33,18 @@ SRCFILES= ft_atoi.c \
 	ft_lstiter.c \
 	ft_lstmap.c \
 	checkfile.c \
-	actionfile.c \
 	sortfile.c \
 	orderfile.c \
 	push_swap.c \
+	pushfile.c \
+	swapfile.c \
+	rotatefile.c \
+	revrotatefile.c \
 	ft_putnbr_base.c \
 	ft_putstr.c \
 	ft_printf.c \
-	bubble_sort.c
+	bubble_sort.c \
+	min_sort.c
 
 INC= libft.h
 

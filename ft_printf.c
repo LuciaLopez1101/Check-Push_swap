@@ -6,7 +6,7 @@
 /*   By: llopez2 <llopez2@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 11:55:12 by llopez2           #+#    #+#             */
-/*   Updated: 2025/12/09 13:35:29 by llopez2          ###   ########.fr       */
+/*   Updated: 2025/12/16 11:17:52 by llopez2          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,28 +26,28 @@ static int	ft_isinset(const char c, char *set)
 	return (0);
 }
 
-static int	ft_conversion(char *str, int res, va_list args)
+static int	ft_conversion(char *str, int res, va_list args, int fd)
 {
 	if (str[1] == 'c')
-		res = ft_putchar((char)va_arg(args, int), res);
+		res = ft_putchar((char)va_arg(args, int), res, fd);
 	else if (str[1] == 's')
-		res = ft_putstr(va_arg(args, char *), res);
+		res = ft_putstr(va_arg(args, char *), res, fd);
 	else if (str[1] == 'p')
-		res = ft_pnbrp16(va_arg(args, unsigned long), "0123456789abcdef", res);
+		res = ft_pp16(va_arg(args, unsigned long), "0123456789abcdef", res, fd);
 	else if (str[1] == 'd' || str[1] == 'i')
-		res = ft_putnbr10(va_arg(args, int), "0123456789", res);
+		res = ft_putnbr10(va_arg(args, int), "0123456789", res, fd);
 	else if (str[1] == 'u')
-		res = ft_putnbru10(va_arg(args, unsigned int), "0123456789", res);
+		res = ft_putnbru10(va_arg(args, unsigned int), "0123456789", res, fd);
 	else if (str[1] == 'x')
-		res = ft_putnbr16(va_arg(args, unsigned int), "0123456789abcdef", res);
+		res = ft_pn16(va_arg(args, unsigned int), "0123456789abcdef", res, fd);
 	else if (str[1] == 'X')
-		res = ft_putnbr16(va_arg(args, unsigned int), "0123456789ABCDEF", res);
+		res = ft_pn16(va_arg(args, unsigned int), "0123456789ABCDEF", res, fd);
 	else if (str[1] == '%')
-		res = ft_putchar('%', res);
+		res = ft_putchar('%', res, fd);
 	return (res);
 }
 
-int	ft_printf(const char *str, ...)
+int	ft_printf(int fd, const char *str, ...)
 {
 	va_list	args;
 	int		i;
@@ -64,12 +64,12 @@ int	ft_printf(const char *str, ...)
 		{
 			if (!ft_isinset(str[i + 1], "cspdiuxX%"))
 				return (-1);
-			res = ft_conversion((char *)&str[i], res, args);
+			res = ft_conversion((char *)&str[i], res, args, fd);
 			i = i + 2;
 		}
 		else if (str[i])
 		{
-			res += write(1, &str[i++], 1);
+			res += write(fd, &str[i++], 1);
 		}
 	}
 	va_end(args);

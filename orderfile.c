@@ -6,36 +6,11 @@
 /*   By: llopez2 <llopez2@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 10:29:54 by llopez2           #+#    #+#             */
-/*   Updated: 2025/12/10 09:43:09 by llopez2          ###   ########.fr       */
+/*   Updated: 2025/12/16 13:26:54 by llopez2          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-
-float	ft_disorder(t_list *lst)
-{
-	float	pairs;
-	float	mistakes;
-	t_list	*nodei;
-	t_list	*nodej;
-
-	pairs = 0;
-	mistakes = 0;
-	nodei = lst;
-	while (nodei)
-	{
-		nodej = nodei->next;
-		while (nodej)
-		{
-			pairs++;
-			if (nodei->content > nodej->content)
-				mistakes++;
-			nodej = nodej->next;
-		}
-		nodei = nodei->next;
-	}
-	return (mistakes / pairs);
-}
 
 int	ft_indexmin(t_list *lst)
 {
@@ -107,4 +82,40 @@ int	ft_maxcount(t_list *lst)
 		node = node->next;
 	}
 	return (maxcount);
+}
+
+int	get_min(t_list *lst)
+{
+	int		min;
+	t_list	*node;
+
+	if (!lst)
+		return (0);
+	node = lst;
+	min = node->content;
+	while (node)
+	{
+		if (node->content < min)
+			min = node->content;
+		node = node->next;
+	}
+	return (min);
+}
+
+int	get_max(t_list *lst)
+{
+	int		max;
+	t_list	*node;
+
+	if (!lst)
+		return (0);
+	node = lst;
+	max = node->content;
+	while (node)
+	{
+		if (node->content > max)
+			max = node->content;
+		node = node->next;
+	}
+	return (max);
 }

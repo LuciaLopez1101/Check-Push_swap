@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bubble_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: evarache <evarache@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: llopez2 <llopez2@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 21:54:34 by elsa              #+#    #+#             */
-/*   Updated: 2025/12/13 14:07:15 by evarache         ###   ########.fr       */
+/*   Updated: 2025/12/16 11:17:04 by llopez2          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,15 +37,15 @@ void	bubble_sort(t_list **list_a, t_list **list_b)
 		if (is_smallest(*list_a))
 		{
 			ft_push(list_a, list_b);
-			ft_printf("pa\n");
+			ft_printf(1, "pa\n");
 			continue;
 		}
 		ft_rotate(list_a);
-		ft_printf("ra\n");
+		ft_printf(1, "ra\n");
 	}
 	while (*list_b)
 	{
 		ft_push(list_b, list_a);
-		ft_printf("pb\n");
+		ft_printf(1, "pb\n");
 	}
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: evarache <evarache@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: llopez2 <llopez2@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 10:55:05 by llopez2           #+#    #+#             */
-/*   Updated: 2025/12/13 14:10:01 by evarache         ###   ########.fr       */
+/*   Updated: 2025/12/16 13:11:30 by llopez2          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,31 @@ void	ft_makelst(int argc, char **argv, t_list **lst)
 	}
 }
 
+float	ft_disorder(t_list *lst)
+{
+	float	pairs;
+	float	mistakes;
+	t_list	*nodei;
+	t_list	*nodej;
+
+	pairs = 0;
+	mistakes = 0;
+	nodei = lst;
+	while (nodei)
+	{
+		nodej = nodei->next;
+		while (nodej)
+		{
+			pairs++;
+			if (nodei->content > nodej->content)
+				mistakes++;
+			nodej = nodej->next;
+		}
+		nodei = nodei->next;
+	}
+	return (mistakes / pairs);
+}
+
 void	ft_printlist(t_list *lst)
 {
 	t_list	*temp;
@@ -40,13 +65,13 @@ void	ft_printlist(t_list *lst)
 	temp = lst;
 	while (temp)
 	{
-		ft_printf("%d -> ", temp->content);
+		ft_printf(1, "%d -> ", temp->content);
 		temp = temp->next;
 	}
-	ft_printf("NULL\n");
+	ft_printf(1, "NULL\n");
 }
 
-/* int	main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
 	int		in_len;
 	t_list	*lst_a;
@@ -61,17 +86,17 @@ void	ft_printlist(t_list *lst)
 	in_len = ft_lstsize(lst_a);
 	d = ft_disorder(lst_a);
 	printf("%.1f\n", d);
-	ft_printf("Initial list:\n");
+	ft_printf(1, "Initial list:\n");
 	ft_printlist(lst_a);
 	ft_simple(&lst_a, &lst_b);
-	ft_printf("Sorted list:\n");
+	ft_printf(1, "Sorted list:\n");
 	ft_printlist(lst_a);
 	ft_lstclear(&lst_a, ft_del);
 	ft_lstclear(&lst_b, ft_del);
 	return (0);
-} */
+}
 
-int main(int argc, char*argv[])
+/* int main(int argc, char*argv[])
 {
     t_list *a_list;
     t_list *b_list;
@@ -92,4 +117,4 @@ int main(int argc, char*argv[])
     //print_list(&b_list);
 
     return (0);
-}
+} */
