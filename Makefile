@@ -6,7 +6,7 @@
 #    By: llopez2 <llopez2@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/10 12:47:19 by llopez2           #+#    #+#              #
-#    Updated: 2025/12/16 11:02:12 by llopez2          ###   ########.fr        #
+#    Updated: 2025/12/17 12:52:23 by llopez2          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,6 +32,7 @@ SRCFILES= ft_atoi.c \
 	ft_lstclear.c \
 	ft_lstiter.c \
 	ft_lstmap.c \
+	ft_sqrt.c \
 	checkfile.c \
 	sortfile.c \
 	orderfile.c \
@@ -44,7 +45,8 @@ SRCFILES= ft_atoi.c \
 	ft_putstr.c \
 	ft_printf.c \
 	bubble_sort.c \
-	min_sort.c
+	min_sort.c \
+	bucket_sort.c
 
 INC= libft.h
 

@@ -6,7 +6,7 @@
 /*   By: llopez2 <llopez2@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 10:29:54 by llopez2           #+#    #+#             */
-/*   Updated: 2025/12/16 13:26:54 by llopez2          ###   ########.fr       */
+/*   Updated: 2025/12/17 13:19:47 by llopez2          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	ft_indexmin(t_list *lst)
 	int		index;
 
 	if (!lst)
-		return (0);
+		return (-1);
 	node = lst;
 	min = node->content;
 	i = 0;

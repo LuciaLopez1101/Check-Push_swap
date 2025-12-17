@@ -6,7 +6,7 @@
 /*   By: llopez2 <llopez2@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/08 11:40:25 by llopez2           #+#    #+#             */
-/*   Updated: 2025/12/16 11:34:11 by llopez2          ###   ########.fr       */
+/*   Updated: 2025/12/17 12:49:13 by llopez2          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ int	ft_issorted(t_list *lst)
 
 	temp = lst;
 	if (!temp || !temp->next)
+		return (1);
+	if (ft_lstsize(lst) == 1)
 		return (1);
 	if (ft_lstsize(lst) == 2)
 	{

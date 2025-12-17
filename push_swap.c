@@ -6,7 +6,7 @@
 /*   By: llopez2 <llopez2@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 10:55:05 by llopez2           #+#    #+#             */
-/*   Updated: 2025/12/16 13:11:30 by llopez2          ###   ########.fr       */
+/*   Updated: 2025/12/17 13:35:56 by llopez2          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,8 @@ int	main(int argc, char **argv)
 	printf("%.1f\n", d);
 	ft_printf(1, "Initial list:\n");
 	ft_printlist(lst_a);
-	ft_simple(&lst_a, &lst_b);
+	bucket_sort(&lst_a, &lst_b);
+	//ft_simple(&lst_a, &lst_b);
 	ft_printf(1, "Sorted list:\n");
 	ft_printlist(lst_a);
 	ft_lstclear(&lst_a, ft_del);
